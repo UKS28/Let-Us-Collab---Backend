@@ -1,0 +1,47 @@
+{
+    "unauthorized": {
+        "status" : 401,
+        "message" : "Unauthorized"
+    },
+    "already_registered": {
+        "status": 400,
+        "message": "User already exists: %s"
+    },
+    "email_password_incorrect": {
+        "status": 400,
+        "message": "Incorrect Email id or Password"
+    },
+    "user_not_exists": {
+        "status": 400,
+        "message": "User %s does not exists"
+    },
+    "new_password_is_same_as_old": {
+        "status": 400,
+        "message": "Old password can not be same as the New password"
+    },
+    "incorrect_password": {
+        "status": 400,
+        "message": "Enter correct Password"
+    },
+    "not_editable": {
+        "status": 400,
+        "message": "%s not editable, Please check payload"
+    },
+    "sender_same_as_receiver": {
+        "status": 400,
+        "message": "Sender and Receiver cannot be the Same person"
+    },
+    "incorrect_status_value": {
+        "status": 400,
+        "message": "Status value the request can %s"
+    },
+    "request_already_exists": {
+        "status": 409,
+        "message": "Connection request already sent"
+    },
+    "request_not_exists": {
+        "status": 404,
+        "message": "Connection request not found %s"
+    }
+}
+    
