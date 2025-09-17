@@ -1,7 +1,6 @@
 const UserPreference = require("../models/userPreference")
 const { redis } = require("../config/redis-utlis")
 const thrower = require("../utils/thrower")
-const { BLOOM_FILTER_ENABLE } = require("../resources/utility")
 const ConnectionRequest = require("../models/connectionRequest")
 
 
@@ -93,7 +92,7 @@ module.exports = {
             })
             .lean()
         let filtered = candidates
-        if (BLOOM_FILTER_ENABLE === "true") {
+        if (process.env.BLOOM_FILTER_ENABLE === "true") {
             const candidateIds = candidates.map((c) => c.user._id.toString())
             if (candidateIds.length === 0) {
                 return { total: 0, page: 1, limit: 10, data: [] };

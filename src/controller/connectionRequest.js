@@ -2,7 +2,6 @@ const ConnectionRequest = require("../models/connectionRequest");
 const { redis } = require("../config/redis-utlis")
 const thrower = require("../utils/thrower");
 const User = require("../models/user");
-const { BLOOM_FILTER_ENABLE } = require("../resources/utility");
 
 module.exports = {
     // request Creation
@@ -30,7 +29,7 @@ module.exports = {
         if (isReverseExists) {
             thrower.throw("request_already_exists")
         }
-        if (BLOOM_FILTER_ENABLE === "true") {
+        if (process.env.BLOOM_FILTER_ENABLE === "true") {
             await redis.call("BF.ADD", `bf:user:${sender._id.toString()}`, userId);
         }
         const connectionRequest = new ConnectionRequest({ fromUser: sender._id, toUser: userId, status })
@@ -49,7 +48,7 @@ module.exports = {
         if (!connectionRequest) {
             thrower.throw("request_not_exists", requestId)
         }
-        if (BLOOM_FILTER_ENABLE === "true" && status === "Rejected") {
+        if (process.env.BLOOM_FILTER_ENABLE === "true" && status === "Rejected") {
             await redis.call("BF.ADD", `bf:user:${user._id.toString()}`, connectionRequest.fromUser.toString());
         }
         Object.assign(connectionRequest, { status })

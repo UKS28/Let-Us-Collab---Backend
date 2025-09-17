@@ -2,8 +2,6 @@ const mongoose = require("mongoose")
 const validator = require("validator")
 const jwt = require("jsonwebtoken")
 const bcrypt = require("bcryptjs")
-const { JWT_SECRET } = require("../resources/utility")
-
 
 const userSchema = new mongoose.Schema({
     firstName: {

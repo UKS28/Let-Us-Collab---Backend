@@ -1,4 +1,3 @@
-const { JWT_SECRET } = require("../resources/utility")
 const thrower = require("../utils/thrower")
 const User = require("../models/user")
 const jwt = require("jsonwebtoken")
