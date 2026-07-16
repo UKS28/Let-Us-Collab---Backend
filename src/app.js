@@ -14,6 +14,9 @@ const icebreakerWorker = require("./workers/icebreakerWorker")
 
 const app = express()
 
+// Render / Fly sit behind a reverse proxy — needed for secure cookies
+app.set("trust proxy", 1)
+
 app.use(cors({ origin: config.CORS_ORIGIN, credentials: true }))
 app.use(express.json())
 app.use(cookieParser())
