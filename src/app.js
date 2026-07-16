@@ -1,25 +1,26 @@
-const express = require("express")
-const cookieParser = require('cookie-parser')
-const app = express()
-const cors = require("cors")
-const http = require("http")
-require("dotenv").config()
+const config = require("./core/config/env")    // must be first — validates env at boot
 
-const connectDB = require("./config/database")
-const router = require('./routes/index')
+const express = require("express")
+const cookieParser = require("cookie-parser")
+const cors = require("cors")
+const http = require("node:http")
+
+const connectDB = require("./core/db/database")
+const router = require("./modules/index")
 const passport = require("./config/passport")
 const initializeSocket = require("./config/socket")
-const PORT = 3000
-app.use(cors({
-    origin: "http://localhost:5173",
-    credentials: true
-}))
+const embeddingWorker  = require("./workers/embeddingWorker")
+const icebreakerWorker = require("./workers/icebreakerWorker")
+
+const app = express()
+
+app.use(cors({ origin: config.CORS_ORIGIN, credentials: true }))
 app.use(express.json())
 app.use(cookieParser())
-app.use('/', router)
 app.use(passport.initialize())
+app.use("/", router)
 
-// Global error handler (must come last)
+// Global error handler
 app.use((err, req, res, next) => {
     console.error(err.stack)
     res.status(err.status || 500).json({
@@ -31,12 +32,18 @@ app.use((err, req, res, next) => {
 const server = http.createServer(app)
 initializeSocket(server)
 
+// Start async workers — must be registered before any events can fire
+embeddingWorker.start()
+icebreakerWorker.start()
+
 connectDB()
     .then(() => {
-        console.log("Connected to DataBase")
-        server.listen(PORT, () => {
-            console.log(`Server Listening on Port : ${PORT}`)
+        console.log("[db] Connected to MongoDB")
+        server.listen(config.PORT, () => {
+            console.log(`[server] Listening on port ${config.PORT}`)
         })
-    }).catch(err => {
-        console.log("Error While connecting to server", err)
+    })
+    .catch(err => {
+        console.error("[db] Connection failed:", err)
+        process.exit(1)
     })

@@ -1,5 +1,48 @@
-CLIENT_ID = 
-CLIENT_SECRET = 
-BASE_URL = 
-JWT_SECRET = 
-MONGO_URI =
+# ── Server ──────────────────────────────────────────────
+PORT=3000
+CORS_ORIGIN=http://localhost:5173
+
+# ── Database ─────────────────────────────────────────────
+MONGO_URI=mongodb+srv://<user>:<password>@cluster.mongodb.net/<dbname>
+
+# ── Auth ─────────────────────────────────────────────────
+JWT_SECRET=your_super_secret_jwt_key
+
+# Google OAuth (leave blank to disable Google login)
+CLIENT_ID=
+CLIENT_SECRET=
+BASE_URL=http://localhost:3000
+
+# ── Redis / Bloom Filter (optional — set false to skip) ──
+REDIS_URL=redis://localhost:6379
+BLOOM_FILTER_ENABLE=false
+
+# ── AI — Phase 1+ ────────────────────────────────────────
+# AI_PROVIDER: local | openai | gemini
+AI_PROVIDER=local
+EMBEDDING_MODEL=Xenova/all-MiniLM-L6-v2
+
+# MATCH_STRATEGY: keyword | embedding | hybrid
+MATCH_STRATEGY=embedding
+
+# Only show candidates with cosine score >= this (embedding mode). 0 = show all ranked.
+MIN_MATCH_SCORE=0.50
+
+# VECTOR_BACKEND: memory | atlas
+VECTOR_BACKEND=memory
+
+# ── LLM — Phase 5+ (none = disabled, app works without it)
+# LLM_PROVIDER: none | gemini | groq | openai
+LLM_PROVIDER=none
+LLM_MODEL=gemini-1.5-flash
+# OPENAI_API_KEY=
+# GEMINI_API_KEY=
+# GROQ_API_KEY=
+
+# ── RAG — Phase 6+ ───────────────────────────────────────
+RAG_ENABLED=false
+RAG_TOP_K=5
+
+# ── Frontend (Vite) ──────────────────────────────────────
+# Set this in Let-Us-Collab---Frontend/.env
+# VITE_API_URL=http://localhost:3000

@@ -1,4 +1,5 @@
 const mongoose = require("mongoose")
+
 const messageSchema = new mongoose.Schema({
     fromUser: {
         type: mongoose.Schema.Types.ObjectId,
@@ -13,15 +14,14 @@ const messageSchema = new mongoose.Schema({
 
 const chatSchema = new mongoose.Schema({
     participants: [
-        { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+        { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true }
     ],
-    message: [messageSchema]
+    message: [messageSchema],
+    // Phase 2: AI-generated conversation starters, cached on first connection
+    icebreakers: {
+        type: [String],
+        default: []
+    }
 }, { timestamps: true })
 
 module.exports = mongoose.model("Chat", chatSchema)
-
-// chat :
-// participants : [ auserid, buserid],
-// message : [ {fromUser (can be populated), toUser, text } ]
-
-

@@ -1,0 +1,50 @@
+{
+    "unauthorized": {
+        "status": 401,
+        "message": "Unauthorized"
+    },
+    "already_registered": {
+        "status": 400,
+        "message": "User already exists: %s"
+    },
+    "email_password_incorrect": {
+        "status": 400,
+        "message": "Incorrect email or password"
+    },
+    "user_not_exists": {
+        "status": 404,
+        "message": "User %s does not exist"
+    },
+    "new_password_is_same_as_old": {
+        "status": 400,
+        "message": "New password cannot be the same as the old password"
+    },
+    "incorrect_password": {
+        "status": 400,
+        "message": "Incorrect password"
+    },
+    "not_editable": {
+        "status": 400,
+        "message": "Fields not editable: %s"
+    },
+    "preference_not_found": {
+        "status": 404,
+        "message": "User preference not found. Please complete your profile first."
+    },
+    "sender_same_as_receiver": {
+        "status": 400,
+        "message": "You cannot send a request to yourself"
+    },
+    "incorrect_status_value": {
+        "status": 400,
+        "message": "Allowed status values: %s"
+    },
+    "request_already_exists": {
+        "status": 409,
+        "message": "Connection request already exists"
+    },
+    "request_not_exists": {
+        "status": 404,
+        "message": "Connection request not found %s"
+    }
+}

@@ -1,19 +1,19 @@
 const passport = require("passport")
 const GoogleStrategy = require("passport-google-oauth20").Strategy
-const userController = require("../controller/user")
+const config = require("../core/config/env")
+const authService = require("../modules/auth/auth.service")
 
 passport.use(new GoogleStrategy({
-    clientID: process.env.CLIENT_ID,
-    clientSecret: process.env.CLIENT_SECRET,
-    callbackURL: `${process.env.BASE_URL}/google/callback`
+    clientID:     config.CLIENT_ID,
+    clientSecret: config.CLIENT_SECRET,
+    callbackURL:  `${config.BASE_URL}/auth/google/callback`
 }, async (accessToken, refreshToken, profile, done) => {
     try {
-        const user = await userController.googleSignup(profile)
+        const user = await authService.googleSignup(profile)
         done(null, user)
     } catch (err) {
         done(err, null)
     }
-}
-))
+}))
 
 module.exports = passport
