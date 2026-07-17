@@ -18,13 +18,14 @@ const schema = z.object({
     // ai — Phase 1+
     AI_PROVIDER:         z.string().default("local"),
     EMBEDDING_MODEL:     z.string().default("Xenova/all-MiniLM-L6-v2"),
-    MATCH_STRATEGY:      z.string().default("keyword"),
+    MATCH_STRATEGY:      z.string().default("embedding"),
     VECTOR_BACKEND:      z.string().default("memory"),
     // Drop feed candidates below this cosine score (embedding mode only). 0 = no filter.
     MIN_MATCH_SCORE:     z.string().default("0.80"),
     // llm — Phase 5+ (none = disabled, app still works via templates)
     LLM_PROVIDER:        z.string().default("none"),
-    LLM_MODEL:           z.string().default("gemini-1.5-flash"),
+    LLM_MODEL:           z.string().default("gemini-2.5-flash"),
+    LLM_MAX_TOKENS:      z.string().default("256"),
     // rag — Phase 6+
     RAG_ENABLED:         z.string().default("false"),
     RAG_TOP_K:           z.string().default("5"),

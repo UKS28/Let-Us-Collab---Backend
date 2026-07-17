@@ -16,4 +16,12 @@ const feedLimiter = rateLimit({
     message: { status: 429, message: "Too many requests. Please slow down." }
 })
 
-module.exports = { authLimiter, feedLimiter }
+const aiLimiter = rateLimit({
+    windowMs: 60 * 1000,
+    max: 10,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { status: 429, message: "Too many AI requests. Please wait a minute." }
+})
+
+module.exports = { authLimiter, feedLimiter, aiLimiter }

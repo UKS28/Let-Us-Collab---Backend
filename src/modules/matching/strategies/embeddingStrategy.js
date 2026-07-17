@@ -22,8 +22,7 @@ class EmbeddingStrategy extends MatchStrategy {
 
             const score = cosineSimilarity(myPref.embedding, c.embedding)
             c._score = score
-
-            // Human-readable match reason shown on the feed card (Phase 2 will improve this)
+            // Template reason set here; LLM upgrade happens in matching.service for feed page
             const shared = (c.skills || []).filter(s =>
                 (myPref.skills || []).map(x => x.toLowerCase()).includes(s.toLowerCase())
             )

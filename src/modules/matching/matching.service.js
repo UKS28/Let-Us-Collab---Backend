@@ -3,6 +3,7 @@ const ConnectionRequest = require("../../models/connectionRequest")
 const thrower = require("../../core/utils/thrower")
 const { redis } = require("../../core/redis/redis-utils")
 const config = require("../../core/config/env")
+const { generateMatchReason } = require("../ai/generation.service")
 
 // Strategies — selected by MATCH_STRATEGY env flag
 const KeywordStrategy   = require("./strategies/keywordStrategy")
@@ -68,7 +69,6 @@ module.exports = {
         // around 0.45–0.75. MIN_MATCH_SCORE cuts the long tail.
         const minScore = parseFloat(req.query.minScore ?? config.MIN_MATCH_SCORE) || 0
         const useScoreFilter = config.MATCH_STRATEGY === "embedding" && minScore > 0
-
         const qualified = useScoreFilter
             ? ranked.filter(c => c._score >= minScore)
             : ranked
@@ -78,14 +78,26 @@ module.exports = {
         const limit = parseInt(req.query.limit) || 10
         const skip  = (page - 1) * limit
 
-        const data = qualified.slice(skip, skip + limit).map(c => {
-            const { embedding, embeddingModel, embeddingUpdatedAt, ...rest } = c
-            return {
-                ...rest,
-                _score:       c._score       ?? undefined,
-                _matchReason: c._matchReason ?? undefined,
-            }
-        })
+        const pageSlice = qualified.slice(skip, skip + limit)
+
+        // ── 3b. LLM match reasons for current page only (cost guard) ────────
+        const enriched = await Promise.all(
+            pageSlice.map(async (c, i) => {
+                const { embedding, embeddingModel, embeddingUpdatedAt, ...rest } = c
+                let matchReason = c._matchReason
+                // Only enrich top 3 on page when LLM is enabled
+                if (i < 3) {
+                    matchReason = await generateMatchReason(myPref, c, c._score)
+                }
+                return {
+                    ...rest,
+                    _score:       c._score       ?? undefined,
+                    _matchReason: matchReason    ?? undefined,
+                }
+            })
+        )
+
+        const data = enriched
 
         return {
             total: qualified.length,
